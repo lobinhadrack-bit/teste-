@@ -1,0 +1,16 @@
+const webhookURL = "COLE_SUA_URL_AQUI";
+
+async function enviarParaDiscord(dados) {
+  await fetch(webhookURL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      content: `Novo resultado:\n${dados}`
+    })
+  });
+}
+
+// exemplo
+enviarParaDiscord("Venda: R$ 150 - Cliente João");
